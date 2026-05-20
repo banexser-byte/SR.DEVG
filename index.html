@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardor Rahimov | Elite Portfolio & Interactive Decision Maker</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Glowing Card Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+            border-color: rgba(139, 92, 246, 0.6);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6d28d9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4c1d95;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 transition-colors duration-300 dark:bg-[#0b0f19] light:bg-slate-50 light:text-slate-800">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-card transition-all duration-300 border-b border-white/5 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+                <span class="heading-font text-2xl font-bold bg-gradient-to-r from-violet-400 via-fuchsia-500 to-cyan-400 bg-clip-text text-transparent animate-gradient-x">SR.DEV</span>
+                <span class="px-2 py-0.5 text-[10px] font-semibold tracking-widest text-white uppercase bg-brand-600 rounded-full">ELITE</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-medium hover:text-brand-400 transition-colors">Men Haqimda</a>
+                <a href="#skills" class="text-sm font-medium hover:text-brand-400 transition-colors">Texnologiyalar</a>
+                <a href="#projects" class="text-sm font-medium hover:text-brand-400 transition-colors">Loyihalar</a>
+                <a href="#decision-maker" class="text-sm font-medium text-brand-400 hover:text-brand-300 transition-colors flex items-center gap-1.5 font-semibold">
+                    <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i> Qarorchi
+                </a>
+                <a href="#contact" class="text-sm font-medium hover:text-brand-400 transition-colors">Aloqa</a>
+            </nav>
+
+            <!-- Right Actions (Theme Switcher & Call to Action) -->
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="p-2.5 rounded-xl glass-card text-yellow-400 hover:text-brand-400 transition-all duration-200" aria-label="Mavzuni o'zgartirish">
+                    <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+                </button>
+                <a href="#decision-maker" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white font-medium text-sm transition-all duration-300 shadow-lg shadow-brand-500/25 border border-brand-400/20 glow-hover">
+                    Loyiha Hisoblash
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-300 hover:text-white" aria-label="Menyu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full glass-card border-b border-white/10 flex flex-col p-6 space-y-4 animate-fadeIn">
+            <a href="#about" class="mobile-link text-lg font-medium py-2 border-b border-white/5">Men Haqimda</a>
+            <a href="#skills" class="mobile-link text-lg font-medium py-2 border-b border-white/5">Texnologiyalar</a>
+            <a href="#projects" class="mobile-link text-lg font-medium py-2 border-b border-white/5">Loyihalar</a>
+            <a href="#decision-maker" class="mobile-link text-lg font-semibold py-2 text-brand-400 border-b border-white/5 flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Qarorchi Simulyatori
+            </a>
+            <a href="#contact" class="mobile-link text-lg font-medium py-2">Aloqa</a>
+            <a href="#decision-maker" class="mobile-link text-center px-5 py-3 rounded-xl bg-brand-600 text-white font-medium">Loyiha Hisoblash</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden">
+        <!-- Background Neon Glows -->
+        <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-brand-600/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/10 w-[450px] h-[450px] bg-cyan-600/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Hero Text Left -->
+            <div class="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center justify-center lg:justify-start space-x-2">
+                    <span class="h-[1px] w-8 bg-brand-500"></span>
+                    <span class="text-brand-400 uppercase tracking-widest text-sm font-bold">Premium Full-Stack Dasturchi</span>
+                </div>
+                
+                <h1 class="heading-font text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none">
+                    Muvaffaqiyatli <br class="hidden sm:inline">
+                    <span class="bg-gradient-to-r from-brand-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">Raqamli Dunyoni</span> <br>
+                    Biz Birga Yaratamiz
+                </h1>
+
+                <!-- Dynamic Subtitle with typing effect concept -->
+                <p class="text-slate-400 light:text-slate-600 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0">
+                    Men <span id="typing-text" class="text-brand-400 font-semibold border-r-2 border-brand-400 pr-1">Full-Stack Innovator</span>.
+                    Murakkab biznes muammolarini beqiyos, yuqori sifatli va xavfsiz kod yordamida hal qilaman.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#decision-maker" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-600 via-indigo-600 to-fuchsia-600 hover:opacity-90 text-white font-semibold shadow-2xl shadow-brand-500/20 text-center flex items-center justify-center gap-3 transition-all duration-300 scale-100 hover:scale-[1.02]">
+                        <i class="fa-solid fa-gamepad"></i> Qarorchi Tizimi
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white light:text-slate-800 light:bg-slate-200 light:hover:bg-slate-300 font-semibold text-center transition-all duration-300">
+                        Aloqa Bog'lash
+                    </a>
+                </div>
+
+                <!-- Trusted Tech Mini Badge -->
+                <div class="pt-8 border-t border-white/5 light:border-slate-200 flex flex-wrap justify-center lg:justify-start items-center gap-6 text-slate-500 text-sm">
+                    <span class="font-medium tracking-wider uppercase">Afzal Texnologiyalarim:</span>
+                    <div class="flex gap-4 text-xl">
+                        <i class="fa-brands fa-react hover:text-cyan-400 transition-colors cursor-pointer" title="React.js"></i>
+                        <i class="fa-brands fa-node-js hover:text-green-500 transition-colors cursor-pointer" title="Node.js"></i>
+                        <i class="fa-brands fa-python hover:text-yellow-400 transition-colors cursor-pointer" title="Python"></i>
+                        <i class="fa-brands fa-docker hover:text-blue-400 transition-colors cursor-pointer" title="Docker"></i>
+                        <i class="fa-brands fa-aws hover:text-orange-400 transition-colors cursor-pointer" title="AWS"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image/Visual Right -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Decorative Circles -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-fuchsia-500 rounded-full blur-[80px] opacity-20 animate-pulse"></div>
+                
+                <!-- Main Card Frame -->
+                <div class="relative w-72 sm:w-80 md:w-96 aspect-square glass-card rounded-3xl p-6 border border-white/10 shadow-2xl animate-float">
+                    <div class="w-full h-full rounded-2xl overflow-hidden relative group">
+                        <!-- Custom SVG Avatar instead of placeholder image -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#1e1b4b] to-[#0f172a] flex flex-col justify-center items-center p-8">
+                            <div class="w-32 h-32 rounded-full border-4 border-brand-500/30 flex items-center justify-center relative mb-6">
+                                <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500 animate-spin opacity-70 blur-xs"></div>
+                                <div class="w-28 h-28 rounded-full bg-slate-950 flex items-center justify-center overflow-hidden relative z-10">
+                                    <svg class="w-16 h-16 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="heading-font text-2xl font-bold text-white">Sardor Rahimov</h3>
+                                <p class="text-brand-400 font-medium text-sm mt-1">Full-Stack Solutions Architect</p>
+                            </div>
+                            <div class="mt-6 flex justify-center gap-3 w-full">
+                                <div class="px-3 py-1.5 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/5 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Active Hire
+                                </div>
+                                <div class="px-3 py-1.5 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-brand-400"></i> Toshkent
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS & ABOUT ME SECTION -->
+    <section id="about" class="py-24 relative border-t border-white/5 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-400 uppercase">Premium Ma'lumotlar</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2">Professional Profil & Karyera</h2>
+                <p class="text-slate-400 light:text-slate-600 mt-4 text-base">Biznesingizni mutlaqo yangi darajaga olib chiqadigan professional muhandislik yondashuvi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Textual Content Left -->
+                <div class="lg:col-span-6 space-y-6">
+                    <h3 class="heading-font text-2xl font-bold">Men Kimman?</h3>
+                    <p class="text-slate-300 light:text-slate-700 leading-relaxed">
+                        Men 6 yildan ortiq vaqt davomida yuqori yuklamali (high-load) tizimlar, enterprise darajadagi dasturlar va zamonaviy web-ilovalar yaratish bilan shug'ullanaman. Doimo kod sifatini va mukammal arxitekturani birinchi o'ringa qo'yaman.
+                    </p>
+                    <p class="text-slate-300 light:text-slate-700 leading-relaxed">
+                        Har bir loyihada faqatgina ishlab chiquvchi emas, balki biznes ehtiyojlarini to'g'ri tahlil qilib, eng optimal texnologik yechim beruvchi hamkor sifatida qatnashaman.
+                    </p>
+
+                    <!-- Interactive Experience Badges -->
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="glass-card p-4 rounded-2xl border border-white/5 flex items-center space-x-3">
+                            <div class="p-3 bg-brand-500/10 rounded-xl text-brand-400">
+                                <i class="fa-solid fa-rocket text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold">Tezkor Integration</h4>
+                                <p class="text-xs text-slate-400">AWS / Docker / CI/CD</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl border border-white/5 flex items-center space-x-3">
+                            <div class="p-3 bg-fuchsia-500/10 rounded-xl text-fuchsia-400">
+                                <i class="fa-solid fa-shield-halved text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold">Xavfsiz Arxitektura</h4>
+                                <p class="text-xs text-slate-400">OWASP Standartlari</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Counter Stats Right -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-6">
+                    <div class="glass-card p-8 rounded-3xl border border-white/5 text-center flex flex-col items-center justify-center glow-hover transition-all duration-300">
+                        <span class="text-brand-400 text-lg mb-2"><i class="fa-solid fa-briefcase"></i></span>
+                        <h3 class="heading-font text-4xl sm:text-5xl font-extrabold text-white bg-gradient-to-r from-brand-400 to-indigo-400 bg-clip-text text-transparent">6+</h3>
+                        <p class="text-slate-400 light:text-slate-600 mt-2 text-sm font-semibold uppercase tracking-wider">Yillik Tajriba</p>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-3xl border border-white/5 text-center flex flex-col items-center justify-center glow-hover transition-all duration-300">
+                        <span class="text-fuchsia-400 text-lg mb-2"><i class="fa-solid fa-circle-check"></i></span>
+                        <h3 class="heading-font text-4xl sm:text-5xl font-extrabold text-white bg-gradient-to-r from-fuchsia-400 to-pink-400 bg-clip-text text-transparent">50+</h3>
+                        <p class="text-slate-400 light:text-slate-600 mt-2 text-sm font-semibold uppercase tracking-wider">Muvaffaqiyatli Loyihalar</p>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-3xl border border-white/5 text-center flex flex-col items-center justify-center glow-hover transition-all duration-300">
+                        <span class="text-cyan-400 text-lg mb-2"><i class="fa-solid fa-users"></i></span>
+                        <h3 class="heading-font text-4xl sm:text-5xl font-extrabold text-white bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">99%</h3>
+                        <p class="text-slate-400 light:text-slate-600 mt-2 text-sm font-semibold uppercase tracking-wider">Mamnun Mijozlar</p>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-3xl border border-white/5 text-center flex flex-col items-center justify-center glow-hover transition-all duration-300">
+                        <span class="text-yellow-400 text-lg mb-2"><i class="fa-solid fa-award"></i></span>
+                        <h3 class="heading-font text-4xl sm:text-5xl font-extrabold text-white bg-gradient-to-r from-yellow-400 to-amber-400 bg-clip-text text-transparent">10+</h3>
+                        <p class="text-slate-400 light:text-slate-600 mt-2 text-sm font-semibold uppercase tracking-wider">Xalqaro Sertifikatlar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECENT WORK & EXPERIENCE TIMELINE -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-400 uppercase">Texnik Imkoniyatlar</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2">Mening Karyera va Texnologik Stack</h2>
+                <p class="text-slate-400 light:text-slate-600 mt-4 text-base">Eng yuqori standartlarga asoslangan texnologik qurollar to'plami.</p>
+            </div>
+
+            <!-- Skills Progress Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Skill Category 1 -->
+                <div class="glass-card p-6 rounded-3xl border border-white/5">
+                    <h3 class="heading-font text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-code text-brand-400"></i> Front-End Development
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium">React.js & Next.js (SSR, ISR)</span>
+                                <span class="text-brand-400 font-semibold">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-brand-500 to-fuchsia-500 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium">Tailwind CSS & Modern UI Design</span>
+                                <span class="text-brand-400 font-semibold">98%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-brand-500 to-fuchsia-500 h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium">TypeScript / State Managers (Zustand, Redux)</span>
+                                <span class="text-brand-400 font-semibold">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-brand-500 to-fuchsia-500 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 2 -->
+                <div class="glass-card p-6 rounded-3xl border border-white/5">
+                    <h3 class="heading-font text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-server text-cyan-400"></i> Back-End & DevOps
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium">Node.js / NestJS / Express</span>
+                                <span class="text-cyan-400 font-semibold">92%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-500 to-teal-500 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium">Databases (PostgreSQL, MongoDB, Redis)</span>
+                                <span class="text-cyan-400 font-semibold">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-500 to-teal-500 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium">Cloud & CI/CD (Docker, AWS, GitHub Actions)</span>
+                                <span class="text-cyan-400 font-semibold">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-500 to-teal-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="max-w-3xl mx-auto relative border-l-2 border-brand-500/20 pl-8 space-y-12">
+                <!-- Timeline Item 1 -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-[#0b0f19] border-4 border-brand-500 flex items-center justify-center group-hover:bg-brand-500 transition-colors duration-300">
+                        <div class="w-2 h-2 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest bg-brand-500/10 px-3 py-1 rounded-full">2023 - Hozirgacha</span>
+                    <h4 class="heading-font text-xl font-bold mt-2">Senior Full-Stack Developer</h4>
+                    <p class="text-sm font-semibold text-slate-400 mb-2">Alpha Global Solutions (Masofaviy)</p>
+                    <p class="text-slate-400 light:text-slate-600 text-sm">Fintech sohasidagi mikrokredit tizimlarini qayta loyihalash. PostgreSQL ma'lumotlar bazasini optimallashtirish hisobiga tizim tezligini 40% ga oshirish va AWS serverlarini Docker konteynerlariga ko'chirish.</p>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-[#0b0f19] border-4 border-fuchsia-500 flex items-center justify-center group-hover:bg-fuchsia-500 transition-colors duration-300">
+                        <div class="w-2 h-2 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <span class="text-xs font-bold text-fuchsia-400 uppercase tracking-widest bg-fuchsia-500/10 px-3 py-1 rounded-full">2021 - 2023</span>
+                    <h4 class="heading-font text-xl font-bold mt-2">Lead Backend Architect</h4>
+                    <p class="text-sm font-semibold text-slate-400 mb-2">TechDev Uzbekistan LLC</p>
+                    <p class="text-slate-400 light:text-slate-600 text-sm">Respublika miqyosidagi davlat xizmatlari platformasi backend qismini NestJS va Microservices arxitekturasida noldan qurish. Kunlik foydalanuvchilar soni: 100k+.</p>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative group">
+                    <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-[#0b0f19] border-4 border-cyan-500 flex items-center justify-center group-hover:bg-cyan-500 transition-colors duration-300">
+                        <div class="w-2 h-2 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full">2019 - 2021</span>
+                    <h4 class="heading-font text-xl font-bold mt-2">Full-Stack Engineer</h4>
+                    <p class="text-sm font-semibold text-slate-400 mb-2">U-Soft Software House</p>
+                    <p class="text-slate-400 light:text-slate-600 text-sm">E-commerce, CRM va ERP tizimlarini noldan boshlab to to'liq yakunigacha yaratish. React va Node.js texnologiyalaridan unumli foydalanish.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24 relative border-t border-white/5 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-400 uppercase">Portfoliо</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2">Eng Muhtasham Loyihalar</h2>
+                <p class="text-slate-400 light:text-slate-600 mt-4 text-base">Biznes samaradorligi va foydalanuvchi qulayligini ta'minlovchi elite mahsulotlar.</p>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-3 mt-8">
+                    <button class="project-filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white transition-all duration-300" data-filter="all">Barchasi</button>
+                    <button class="project-filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-300 light:text-slate-700 light:bg-slate-200 light:hover:bg-slate-300 transition-all duration-300" data-filter="web">Web Ilovalar</button>
+                    <button class="project-filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-300 light:text-slate-700 light:bg-slate-200 light:hover:bg-slate-300 transition-all duration-300" data-filter="system">Murakkab Tizimlar</button>
+                </div>
+            </div>
+
+            <!-- Project Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- Project 1 (Web) -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden border border-white/5 flex flex-col group glow-hover transition-all duration-500" data-category="web">
+                    <div class="relative overflow-hidden aspect-video bg-gradient-to-tr from-brand-900 to-indigo-950 flex items-center justify-center">
+                        <i class="fa-solid fa-cart-shopping text-6xl text-brand-400 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">React / Node.js</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="heading-font text-xl font-bold mb-2 text-white">Apex E-Commerce Ecosystem</h3>
+                        <p class="text-slate-400 light:text-slate-600 text-sm mb-4 flex-grow">Global onlayn do'konlar uchun moslashtirilgan, sekundiga 1000 ta to'lovni qayta ishlay oladigan super-tezkor platforma.</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-xs text-brand-400 font-semibold"><i class="fa-solid fa-bolt"></i> Speed: 0.8s load</span>
+                            <button class="text-sm font-bold text-white hover:text-brand-300 transition-colors flex items-center gap-1.5" onclick="openDemoModal('Apex E-Commerce', 'Bu platforma real vaqt rejimida buyurtmalarni monitoring qilish, kesh va to\'lov integratsiyasini (Click, Payme, Stripe) o\'z ichiga oladi. Ishlab chiqarish tezligi super yuqori.')">
+                                Batafsil <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 (System) -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden border border-white/5 flex flex-col group glow-hover transition-all duration-500" data-category="system">
+                    <div class="relative overflow-hidden aspect-video bg-gradient-to-tr from-fuchsia-900 to-rose-950 flex items-center justify-center">
+                        <i class="fa-solid fa-microchip text-6xl text-fuchsia-400 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 bg-fuchsia-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">NestJS / Python</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="heading-font text-xl font-bold mb-2 text-white">Smart IoT ERP System</h3>
+                        <p class="text-slate-400 light:text-slate-600 text-sm mb-4 flex-grow">Zavodlardagi sensor qurilmalari va xodimlarni boshqaruvchi, real vaqt tahlillarini yurituvchi aqlli korporativ boshqaruv tizimi.</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-xs text-fuchsia-400 font-semibold"><i class="fa-solid fa-shield-halved"></i> 100% Secure</span>
+                            <button class="text-sm font-bold text-white hover:text-fuchsia-300 transition-colors flex items-center gap-1.5" onclick="openDemoModal('Smart IoT ERP', 'NestJS va Python asosidagi sun\'iy intellekt integratsiyasiga ega tizim. Ishlab chiqarishdagi xatoliklarni avtomatik tarzda bashorat qiladi va xabar beradi.')">
+                                Batafsil <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Web) -->
+                <div class="project-card glass-card rounded-3xl overflow-hidden border border-white/5 flex flex-col group glow-hover transition-all duration-500" data-category="web">
+                    <div class="relative overflow-hidden aspect-video bg-gradient-to-tr from-cyan-900 to-emerald-950 flex items-center justify-center">
+                        <i class="fa-solid fa-school text-6xl text-cyan-400 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute top-4 right-4 bg-cyan-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Next.js / GraphQL</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="heading-font text-xl font-bold mb-2 text-white">EduQuest Learning LMS</h3>
+                        <p class="text-slate-400 light:text-slate-600 text-sm mb-4 flex-grow">Onlayn ta'lim platformasi. O'quvchilar va o'qituvchilar o'rtasida video-konferensiya va sun'iy intellekt orqali test qilish xizmati.</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-xs text-cyan-400 font-semibold"><i class="fa-solid fa-star"></i> Rated: 4.9/5</span>
+                            <button class="text-sm font-bold text-white hover:text-cyan-300 transition-colors flex items-center gap-1.5" onclick="openDemoModal('EduQuest LMS', 'Talabalar uchun moslashuvchan o\'quv rejalari yaratadigan va darslarni interaktiv shaklda o\'tishga yordam beruvchi eng ilg\'or zamonaviy LMS platformasi.')">
+                                Batafsil <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- QARORCHI - THE INTERACTIVE DECISION MAKER GAME -->
+    <section id="decision-maker" class="py-24 relative overflow-hidden bg-gradient-to-b from-[#0b0f19] to-[#0d0921]">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/10 rounded-full blur-[160px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest text-brand-400 uppercase bg-brand-500/10 px-4 py-1.5 rounded-full"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Interactive Qarorchi Simulator</span>
+                <h2 class="heading-font text-3xl sm:text-5xl font-extrabold mt-3">Qaror Qabul Qiluvchi Tizim</h2>
+                <p class="text-slate-400 light:text-slate-600 mt-4 text-base">Sizning biznes loyihangiz men uchun mos keladimi? Loyiha ma'lumotlarini kiriting, tizim bizning hamkorlik natijamizni foizda hisoblab, virtual taklifnoma loyihasini taqdim etadi!</p>
+            </div>
+
+            <!-- Qarorchi Interactive Dashboard Card -->
+            <div class="glass-card rounded-3xl p-8 border border-white/10 shadow-3xl bg-slate-900/60">
+                <div id="qarorchi-step-container">
+                    
+                    <!-- Form Phase -->
+                    <div id="qarorchi-form-phase" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Input 1 -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-300">Loyiha Yo'nalishi</label>
+                                <select id="project-type" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                    <option value="ecommerce">Onlayn Do'kon / E-commerce (React, NestJS)</option>
+                                    <option value="saas">SaaS Maxsulot / ERP-CRM Tizimlari</option>
+                                    <option value="landing">Elite Landing Page / Portfoliolar</option>
+                                    <option value="ai">AI integratsiya & Sun'iy Intellekt platformasi</option>
+                                </select>
+                            </div>
+
+                            <!-- Input 2 -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-300">Muddati (Oy)</label>
+                                <select id="project-timeline" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                    <option value="fast">1 oygacha (Tezkor start)</option>
+                                    <option value="medium">1-3 oy (Optimal muddat)</option>
+                                    <option value="long">3 oydan ortiq (Enterprise daraja)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Input 3 -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-300">Loyiha Budjeti (Taxminiy USD)</label>
+                                <select id="project-budget" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                    <option value="budget-entry">$1,000 - $3,000</option>
+                                    <option value="budget-mid" selected>$3,000 - $7,000</option>
+                                    <option value="budget-elite">$7,000 dan yuqori</option>
+                                </select>
+                            </div>
+
+                            <!-- Input 4 -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-300">Eng muhim ustuvorlik nimada?</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button type="button" onclick="setPriority('speed')" class="priority-btn px-3 py-2.5 rounded-xl bg-brand-600/20 border border-brand-500 text-brand-400 text-xs font-bold transition-all duration-300" data-val="speed">
+                                        <i class="fa-solid fa-bolt block text-lg mb-1"></i> Tezlik
+                                    </button>
+                                    <button type="button" onclick="setPriority('quality')" class="priority-btn px-3 py-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-300 text-xs font-bold transition-all duration-300" data-val="quality">
+                                        <i class="fa-solid fa-gem block text-lg mb-1"></i> Sifat
+                                    </button>
+                                    <button type="button" onclick="setPriority('security')" class="priority-btn px-3 py-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-300 text-xs font-bold transition-all duration-300" data-val="security">
+                                        <i class="fa-solid fa-shield-halved block text-lg mb-1"></i> Xavfsizlik
+                                    </button>
+                                </div>
+                                <input type="hidden" id="project-priority" value="speed">
+                            </div>
+                        </div>
+
+                        <!-- Action Button to Calculate -->
+                        <div class="pt-4">
+                            <button onclick="calculateMatch()" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 via-fuchsia-600 to-cyan-500 hover:opacity-95 text-white font-bold transition-all duration-300 flex items-center justify-center gap-2 text-lg shadow-xl shadow-brand-500/20">
+                                <i class="fa-solid fa-microchip"></i> Qaror Qabul Qilishni Boshlash
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading Phase -->
+                    <div id="qarorchi-loading-phase" class="hidden py-12 flex flex-col items-center justify-center space-y-6">
+                        <div class="relative w-24 h-24">
+                            <div class="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+                            <div class="absolute inset-0 rounded-full border-4 border-t-brand-500 border-r-fuchsia-500 animate-spin"></div>
+                            <i class="fa-solid fa-brain text-3xl text-brand-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse"></i>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="heading-font text-lg font-bold text-white">AI Qarorchi ma'lumotlarni qayta ishlamoqda...</h4>
+                            <p class="text-slate-400 text-sm mt-1">Sardorning tajribasi va loyihangiz talablari solishtirilmoqda...</p>
+                        </div>
+                    </div>
+
+                    <!-- Result Phase -->
+                    <div id="qarorchi-result-phase" class="hidden space-y-8 animate-fadeIn">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            
+                            <!-- Percentage Circular Display -->
+                            <div class="md:col-span-5 flex flex-col items-center justify-center text-center">
+                                <div class="relative w-44 h-44 flex items-center justify-center bg-slate-950/80 rounded-full border-8 border-brand-500/10 shadow-inner">
+                                    <div class="text-center">
+                                        <span id="match-percent" class="heading-font text-5xl font-extrabold bg-gradient-to-r from-brand-400 to-cyan-400 bg-clip-text text-transparent">95%</span>
+                                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">MOSLIK DARAJASI</p>
+                                    </div>
+                                    <svg class="absolute -inset-2 w-[110%] h-[110%] -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="46" fill="transparent" stroke="url(#gradient-cyan-brand)" stroke-width="4" stroke-dasharray="289" id="match-svg-circle" stroke-dashoffset="0" class="transition-all duration-1000"></circle>
+                                        <defs>
+                                            <linearGradient id="gradient-cyan-brand" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#8b5cf6" />
+                                                <stop offset="100%" stop-color="#06b6d4" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <h4 id="match-grade" class="heading-font text-xl font-bold mt-4 text-emerald-400">Elite Hamkorlik Tavsiya Etiladi!</h4>
+                            </div>
+
+                            <!-- Explanation & Virtual Offer Letter -->
+                            <div class="md:col-span-7 space-y-4">
+                                <h3 class="heading-font text-lg font-bold">Biznes Integratsiya Tahlili:</h3>
+                                <p id="match-analysis-text" class="text-slate-300 text-sm leading-relaxed">
+                                    Ushbu loyiha talablari va bizning premium ko'nikmalarimiz muvaffaqiyatli hamkorlikni kafolatlaydi. Loyiha tezlik va arxitektura jihatidan eng yuqori standartlarga muvofiq bajariladi.
+                                </p>
+                                
+                                <!-- Simulative Contract Section -->
+                                <div class="p-4 rounded-2xl bg-slate-950 border border-white/5 space-y-3">
+                                    <div class="flex justify-between text-xs text-slate-400">
+                                        <span>Loyiha Modeli:</span>
+                                        <span id="sim-model" class="font-bold text-white">Full-Stack Premium Agile</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-400">
+                                        <span>Taxminiy Boshlanish:</span>
+                                        <span id="sim-start" class="font-bold text-brand-400">3 kun ichida</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-400">
+                                        <span>Tavsiya qilinadigan Stack:</span>
+                                        <span id="sim-stack" class="font-bold text-cyan-400">React + NestJS + Docker</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reset / Share Actions -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/5">
+                            <button onclick="resetQarorchi()" class="w-full sm:w-1/2 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold transition-all duration-300">
+                                <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Qayta Hisoblash
+                            </button>
+                            <button onclick="simulatedContractSubmit()" class="w-full sm:w-1/2 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-handshake"></i> Virtual Shartnoma Jo'natish
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-brand-400 uppercase">Aloqa & Hamkorlik</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2">Menga Aloqaga Chiqing</h2>
+                <p class="text-slate-400 light:text-slate-600 mt-4 text-base">Elite g'oyalarni muhokama qilish yoki hamkorlik boshlash uchun har doim ochiqman.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact info card left -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="glass-card p-8 rounded-3xl border border-white/5 space-y-6">
+                        <h3 class="heading-font text-2xl font-bold">Muloqot Kanalari</h3>
+                        
+                        <!-- Address -->
+                        <div class="flex items-start space-x-4">
+                            <div class="p-3 bg-brand-500/10 rounded-xl text-brand-400 mt-1">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Elektron Pochta</h4>
+                                <a href="mailto:sardor.rahimov@example.com" class="text-white hover:text-brand-400 transition-colors font-medium">sardor.dev.arch@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start space-x-4">
+                            <div class="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 mt-1">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Telefon / Telegram</h4>
+                                <a href="tel:+998901234567" class="text-white hover:text-cyan-400 transition-colors font-medium">+998 (90) 123-45-67</a>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start space-x-4">
+                            <div class="p-3 bg-fuchsia-500/10 rounded-xl text-fuchsia-400 mt-1">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Manzil</h4>
+                                <p class="text-white font-medium">Toshkent, O'zbekiston (Global Remote)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Network Buttons -->
+                    <div class="flex gap-4">
+                        <a href="https://github.com" target="_blank" class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-white hover:text-brand-400 transition-all duration-300 glow-hover" aria-label="Github Profile">
+                            <i class="fa-brands fa-github text-xl"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-white hover:text-brand-400 transition-all duration-300 glow-hover" aria-label="Linkedin Profile">
+                            <i class="fa-brands fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="https://telegram.org" target="_blank" class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-white hover:text-brand-400 transition-all duration-300 glow-hover" aria-label="Telegram Profile">
+                            <i class="fa-brands fa-telegram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact form right -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card p-8 rounded-3xl border border-white/5">
+                        <h3 class="heading-font text-2xl font-bold mb-6">Xabar Yuborish</h3>
+                        
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-semibold text-slate-300" for="contact_name">Ismingiz / Kompaniya</label>
+                                    <input type="text" id="contact_name" required class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-semibold text-slate-300" for="contact_email">E-pochta manzilingiz</label>
+                                    <input type="email" id="contact_email" required class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-300" for="contact_msg">Xabar matni</label>
+                                <textarea id="contact_msg" required rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Xabarni Yuborish
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/5 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-2">
+                <span class="heading-font text-xl font-bold text-white">SR.DEV</span>
+                <span class="text-xs text-slate-500">© 2026 Barcha huquqlar himoyalangan.</span>
+            </div>
+            <div class="flex gap-6 text-slate-400 text-sm">
+                <a href="#about" class="hover:text-brand-400 transition-colors">Men haqimda</a>
+                <a href="#projects" class="hover:text-brand-400 transition-colors">Loyihalar</a>
+                <a href="#decision-maker" class="hover:text-brand-400 transition-colors">Qarorchi</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAILED DEMO INFO MODAL -->
+    <div id="demoModal" class="fixed inset-0 z-100 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-8 border border-white/10 shadow-2xl relative">
+            <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors" aria-label="Modalni yopish">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 id="modalTitle" class="heading-font text-2xl font-bold text-white mb-4">Loyiha Nomi</h3>
+            <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed mb-6">Loyiha haqida batafsil ma'lumotlar bu yerda chiqadi.</p>
+            <div class="flex justify-end">
+                <button onclick="closeDemoModal()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-500 transition-colors">Tushunarli</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM NOTIFICATION BAR -->
+    <div id="toast" class="fixed bottom-6 right-6 z-100 transform translate-y-20 opacity-0 transition-all duration-300 glass-card px-6 py-4 rounded-2xl border border-white/10 flex items-center gap-3">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+        <p id="toast-text" class="text-sm font-semibold text-white">Xabar muvaffaqiyatli jo'natildi!</p>
+    </div>
+
+    <script>
+        // Theme Switcher Logic
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        // Check current saved theme state
+        if (localStorage.getItem('theme') === 'light') {
+            html.classList.remove('dark');
+            html.classList.add('light');
+            themeIcon.className = 'fa-solid fa-moon text-lg text-slate-800';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                themeIcon.className = 'fa-solid fa-moon text-lg text-slate-800';
+                localStorage.setItem('theme', 'light');
+                showToast('Yorug\'lik rejimi yoqildi', 'info');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-lg text-yellow-400';
+                localStorage.setItem('theme', 'dark');
+                showToast('Tungi rejim yoqildi', 'success');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Typing effect for subtitle
+        const professions = ["Full-Stack Dasturchiman", "Solutions Architectman", "SaaS Mutaxassisiman"];
+        let count = 0;
+        let index = 0;
+        let currentText = "";
+        let letter = "";
+        const typingEl = document.getElementById('typing-text');
+
+        function type() {
+            if (count === professions.length) {
+                count = 0;
+            }
+            currentText = professions[count];
+            letter = currentText.slice(0, ++index);
+
+            typingEl.textContent = letter;
+            if (letter.length === currentText.length) {
+                setTimeout(() => {
+                    index = 0;
+                    count++;
+                    setTimeout(type, 400);
+                }, 2000);
+            } else {
+                setTimeout(type, 100);
+            }
+        }
+        type();
+
+        // Project Filter Logic
+        const filterBtns = document.querySelectorAll('.project-filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white');
+                    b.classList.add('bg-white/5', 'text-slate-300', 'light:text-slate-700', 'light:bg-slate-200');
+                });
+                // Add active to clicked
+                btn.classList.add('bg-brand-600', 'text-white');
+                btn.classList.remove('bg-white/5', 'text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Interactive "Qarorchi" Logic
+        let selectedPriority = 'speed';
+
+        function setPriority(type) {
+            selectedPriority = type;
+            document.getElementById('project-priority').value = type;
+            
+            // Highlight styling change
+            const btns = document.querySelectorAll('.priority-btn');
+            btns.forEach(btn => {
+                const val = btn.getAttribute('data-val');
+                if (val === type) {
+                    btn.className = "priority-btn px-3 py-2.5 rounded-xl bg-brand-600/20 border border-brand-500 text-brand-400 text-xs font-bold transition-all duration-300";
+                } else {
+                    btn.className = "priority-btn px-3 py-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-300 text-xs font-bold transition-all duration-300";
+                }
+            });
+        }
+
+        function calculateMatch() {
+            const formPhase = document.getElementById('qarorchi-form-phase');
+            const loadingPhase = document.getElementById('qarorchi-loading-phase');
+            const resultPhase = document.getElementById('qarorchi-result-phase');
+
+            formPhase.classList.add('hidden');
+            loadingPhase.classList.remove('hidden');
+
+            // Collect values
+            const type = document.getElementById('project-type').value;
+            const timeline = document.getElementById('project-timeline').value;
+            const budget = document.getElementById('project-budget').value;
+            const priority = document.getElementById('project-priority').value;
+
+            setTimeout(() => {
+                loadingPhase.classList.add('hidden');
+                resultPhase.classList.remove('hidden');
+
+                // Advanced match calculations
+                let match = 85; // Base matching rate
+                let stack = "React.js + NestJS + Docker";
+                let model = "Premium Agile Implementation";
+
+                if (type === 'ecommerce') {
+                    match += 10;
+                    stack = "Next.js + Tailwind + NestJS + PostgreSQL";
+                } else if (type === 'saas') {
+                    match += 12;
+                    stack = "Next.js + Redux Toolkit + Node.js + Microservices";
+                } else if (type === 'ai') {
+                    match += 7;
+                    stack = "FastAPI + PyTorch + React + MongoDB";
+                    model = "Advanced AI Integration Model";
+                }
+
+                if (budget === 'budget-elite') {
+                    match += 3;
+                    model = "Enterprise Dedicated Partnership";
+                } else if (budget === 'budget-entry') {
+                    match -= 8;
+                    model = "Standard Single-Sprint Sprint";
+                }
+
+                if (timeline === 'fast') {
+                    match -= 4; // High urgency slight penalty
+                }
+
+                // Bound check
+                if (match > 100) match = 100;
+                if (match < 0) match = 0;
+
+                // Update UI elements
+                document.getElementById('match-percent').innerText = `${match}%`;
+                
+                // SVG circular stroke animation adjustment
+                const dashoffset = 289 - (289 * match) / 100;
+                document.getElementById('match-svg-circle').style.strokeDashoffset = dashoffset;
+
+                const analysisEl = document.getElementById('match-analysis-text');
+                const gradeEl = document.getElementById('match-grade');
+
+                if (match >= 90) {
+                    gradeEl.innerText = "Elite Hamkorlik Tavsiya Etiladi!";
+                    gradeEl.className = "heading-font text-xl font-bold mt-4 text-emerald-400";
+                    analysisEl.innerText = "Sizning loyiha talablaringiz va mening yetakchi full-stack ko'nikmalarim mukammal moslikni ko'rsatmoqda. Tizim arxitekturasi va tezlik borasida maksimal mahsuldorlikni ta'minlay olamiz.";
+                } else if (match >= 75) {
+                    gradeEl.innerText = "Optimal Hamkorlik Imkoniyati";
+                    gradeEl.className = "heading-font text-xl font-bold mt-4 text-cyan-400";
+                    analysisEl.innerText = "Loyiha bo'yicha deyarli barcha texnologik talablar mening yechimlarimga to'g'ri keladi. Ba'zi mayda detallarni muloqot orqali muvofiqlashtirib olishimiz va mukammal start olishimiz mumkin.";
+                } else {
+                    gradeEl.innerText = "Konsultatsiya Zarur";
+                    gradeEl.className = "heading-font text-xl font-bold mt-4 text-amber-400";
+                    analysisEl.innerText = "Loyiha talablari yoki budjet chegaralari biroz o'zgacha yondashuv talab qilishi mumkin. Lekin xavotirlanmang, bepul texnik konsultatsiyamiz orqali to'g'ri yo'nalish topamiz.";
+                }
+
+                document.getElementById('sim-model').innerText = model;
+                document.getElementById('sim-stack').innerText = stack;
+
+            }, 2000);
+        }
+
+        function resetQarorchi() {
+            document.getElementById('qarorchi-result-phase').classList.add('hidden');
+            document.getElementById('qarorchi-form-phase').classList.remove('hidden');
+        }
+
+        function simulatedContractSubmit() {
+            showToast("Sizning virtual shartnoma talabnomangiz Sardorga yuborildi. Tez orada aloqaga chiqamiz!", "success");
+            resetQarorchi();
+        }
+
+        // Demo Details Modal
+        const demoModal = document.getElementById('demoModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        function openDemoModal(title, desc) {
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+            demoModal.classList.remove('hidden');
+            setTimeout(() => {
+                demoModal.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        function closeDemoModal() {
+            demoModal.classList.add('opacity-0');
+            setTimeout(() => {
+                demoModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Handle Form Submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact_name').value;
+            const email = document.getElementById('contact_email').value;
+            const msg = document.getElementById('contact_msg').value;
+
+            // Simulated action
+            showToast(`Rahmat, ${name}! Xabaringiz muvaffaqiyatli qabul qilindi.`, "success");
+            document.getElementById('contactForm').reset();
+        }
+
+        // Toast Notifications Helper
+        function showToast(text, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastText.innerText = text;
+            
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            } else if (type === 'info') {
+                toastIcon.className = 'fa-solid fa-circle-info text-blue-400 text-xl';
+            } else {
+                toastIcon.className = 'fa-solid fa-triangle-exclamation text-yellow-400 text-xl';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
